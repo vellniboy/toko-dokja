@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Minecraft Skin & Service Store</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#020617;
+  color:white;
+}
+
+/* HEADER */
+header{
+  background:#020617;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 0 20px #22c55e;
+}
+
+nav button{
+  margin-left:8px;
+}
+
+/* GLOBAL */
+button{
+  background:#22c55e;
+  border:none;
+  padding:10px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+section{display:none;}
+.active{display:block;}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:35px 15px;
+}
+
+.hero h1{
+  color:#22c55e;
+  margin-bottom:8px;
+}
+
+/* SKIN STORE */
+#skins{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:22px;
+  padding:25px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.skin{
+  background:#020617;
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.7);
+  transition:.3s;
+}
+
+.skin:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 25px #22c55e;
+}
+
+.preview{
+  background:#0f172a;
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+}
+
+.preview img{
+  width:100px;
+  image-rendering:pixelated;
+  animation:spin 6s linear infinite;
+}
+
+@keyframes spin{
+  from{transform:rotateY(0deg);}
+  to{transform:rotateY(360deg);}
+}
+
+.tag{
+  display:inline-block;
+  margin-top:12px;
+  padding:5px 12px;
+  font-size:12px;
+  border-radius:20px;
+  background:#22c55e;
+  color:black;
+  font-weight:bold;
+}
+
+.price{
+  margin:10px 0;
+  color:#22c55e;
+  font-weight:bold;
+  font-size:15px;
+}
+
+/* SERVICE */
+.services{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  padding:25px;
+}
+
+.service{
+  background:#020617;
+  border-radius:22px;
+  padding:22px;
+  width:260px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(0,0,0,.7);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <b>DOKJA STORE</b>
+  <nav>
+    <button onclick="show('skin')">Skin Store</button>
+    <button onclick="show('service')">Setup Server</button>
+  </nav>
+</header>
+
+<!-- ===== SKIN STORE ===== -->
+<section id="skin" class="active">
+
+  <div class="hero">
+    <h1>Minecraft Skin Store</h1>
+    <p>Skin Premium • Siap Pakai • Custom</p>
+  </div>
+
+  <div id="skins"></div>
+</section>
+
+<!-- ===== SERVICE ===== -->
+<section id="service">
+
+  <div class="hero">
+    <h1>Setup Server</h1>
+    <p>Minecraft & Discord</p>
+  </div>
+
+  <div class="services">
+    <div class="service">
+      <h3>🎮 Setup Server Minecraft</h3>
+      <p>Paper • Plugin • Crack / Premium</p>
+      <div class="price">Rp20.000</div>
+      <button onclick="order('Setup Server Minecraft','Rp20.000')">💬 Order</button>
+    </div>
+
+    <div class="service">
+      <h3>🤖 Setup Server Discord</h3>
+      <p>Bot • Role • Channel • Security</p>
+      <div class="price">Rp30.000</div>
+      <button onclick="order('Setup Server Discord','Rp30.000')">💬 Order</button>
+    </div>
+  </div>
+
+</section>
+
+<script>
+const WA="https://wa.me/6287739753513";
+
+/* DATA SKIN (EDIT MANUAL DI SINI) */
+const skins=[
+  {
+    name:"SKIN BASIC",
+    type:"biasa",
+    img:"https://i.imgur.com/8Qf9QkA.png"
+  },
+  {
+    name:"SKIN PREMIUM",
+    type:"impossible",
+    img:"https://i.imgur.com/Z9j9Q0y.png"
+  }
+];
+
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function price(type){
+  return type==="impossible"
+    ? "Rp25.000 - Rp30.000"
+    : "Rp10.000 - Rp15.000";
+}
+
+function render(){
+  let html="";
+  skins.forEach((s,i)=>{
+    html+=`
+    <div class="skin">
+      <div class="preview">
+        <img src="${s.img}">
+      </div>
+      <span class="tag">${s.type==="impossible"?"IMPOSSIBLE":"BASIC"}</span>
+      <h4>${s.name}</h4>
+      <div class="price">${price(s.type)}</div>
+      <button onclick="buy(${i})">💬 Beli Sekarang</button>
+    </div>`;
+  });
+  document.getElementById("skins").innerHTML=html;
+}
+render();
+
+function buy(i){
+  let s=skins[i];
+  let msg=`Halo, saya mau beli skin Minecraft
+
+Nama: ${s.name}
+Tipe: ${s.type}
+Harga: ${price(s.type)}`;
+  window.open(WA+"?text="+encodeURIComponent(msg));
+}
+
+function order(service,price){
+  let msg=`Halo, saya mau order jasa
+
+Layanan: ${service}
+Harga: ${price}`;
+  window.open(WA+"?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+    </html>
